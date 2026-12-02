@@ -5,13 +5,16 @@ import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.Identifier;
 //?} else {
 /*import net.fabricmc.fabric.api.networking.v1.FabricPacket;
 import net.fabricmc.fabric.api.networking.v1.PacketType;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.ResourceLocation;
 import java.util.Collections;
+*///?}
+//? if >=1.21.11 {
+import net.minecraft.resources.Identifier;
+//?} else {
+/*import net.minecraft.resources.ResourceLocation;
 *///?}
 import org.jspecify.annotations.NullMarked;
 
@@ -38,7 +41,11 @@ public record FakePlayerSyncPayload(
 ) implements CustomPacketPayload {
 
     public static final CustomPacketPayload.Type<FakePlayerSyncPayload> TYPE =
+            //? if >=1.21.11 {
             new CustomPacketPayload.Type<>(Identifier.fromNamespaceAndPath("carpet-as-addition", "fake_player_sync"));
+            //?} else {
+            /*new CustomPacketPayload.Type<>(ResourceLocation.fromNamespaceAndPath("carpet-as-addition", "fake_player_sync"));
+            *///?}
 
     public static final StreamCodec<RegistryFriendlyByteBuf, FakePlayerSyncPayload> STREAM_CODEC =
             CustomPacketPayload.codec(

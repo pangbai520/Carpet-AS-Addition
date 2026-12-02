@@ -91,7 +91,7 @@ public final class FakePlayerCache {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) return Collections.emptySet();
         return mc.player.connection.getOnlinePlayers().stream()
-                //? if >=1.21 {
+                //? if >=1.21.11 {
                 .filter(info -> uuids.contains(info.getProfile().id()))
                 .map(info -> info.getProfile().name())
                 //?} else {

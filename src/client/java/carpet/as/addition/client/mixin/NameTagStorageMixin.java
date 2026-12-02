@@ -1,6 +1,6 @@
 package carpet.as.addition.client.mixin;
 
-//? if >=1.21 {
+//? if >=1.21.11 {
 import carpet.as.addition.client.fakeplayer.FakePlayerCache;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
  * 通过 {@link ModifyArg} 拦截 {@code NameTagSubmit} 构造时的 {@code backgroundColor} 参数（index=6）。
  * ThreadLocal 标记由 {@link AvatarRendererMixin} 在同步调用链上游设置。
  *
- * <p>仅适用于 MC 1.21+（新渲染管线引入 NameTagFeatureRenderer.Storage）。
+ * <p>适用于使用 NameTagFeatureRenderer.Storage 的版本。
  */
 @Environment(EnvType.CLIENT)
 @Mixin(NameTagFeatureRenderer.Storage.class)
@@ -57,14 +57,14 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 
-// 1.20.1 不存在 NameTagFeatureRenderer.Storage，改为注入 EntityRenderer.renderNameTag()
+// 旧渲染管线通过 EntityRenderer.renderNameTag 绘制名称标签。
 // 通过 @ModifyArg 拦截 Font.drawInBatch() 的 backgroundColor 参数（index=8）实现相同效果
 @Environment(EnvType.CLIENT)
 @Mixin(EntityRenderer.class)
 public abstract class NameTagStorageMixin {
 
     @ModifyArg(
-            method = "renderNameTag(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/network/chat/Component;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V",
+            method = "renderNameTag",
             at = @At(
                     value = "INVOKE",
                     target = "Lnet/minecraft/client/gui/Font;drawInBatch(Lnet/minecraft/network/chat/Component;FFIZLorg/joml/Matrix4f;Lnet/minecraft/client/renderer/MultiBufferSource;Lnet/minecraft/client/gui/Font$DisplayMode;II)I",

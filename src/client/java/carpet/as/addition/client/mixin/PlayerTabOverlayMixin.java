@@ -90,7 +90,7 @@ public abstract class PlayerTabOverlayMixin {
     )
     private Component captureAndGetNameForDisplay(PlayerTabOverlay self, PlayerInfo playerInfo) {
         int tabColor = FakePlayerCache.getTabColor();
-        //? if >=1.21 {
+        //? if >=1.21.11 {
         fakePlayerTabFlags.add(tabColor != -1 && FakePlayerCache.isFakePlayer(playerInfo.getProfile().id()));
         //?} else {
         /*fakePlayerTabFlags.add(tabColor != -1 && FakePlayerCache.isFakePlayer(playerInfo.getProfile().getId()));

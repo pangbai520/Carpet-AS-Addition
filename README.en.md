@@ -18,6 +18,7 @@ Rules are registered through Carpet’s standard mechanism. Settings are stored 
 | Minecraft Version | Carpet Version | Java |
 |-------------------|----------------|------|
 | 1.20.1 | 1.4.112 | 17+ |
+| 1.21.1 | 1.4.147 | 21+ |
 | 1.21.11 | 1.4.194 | 21+ |
 | 26.1 | 26.1+v260401 | 25+ |
 

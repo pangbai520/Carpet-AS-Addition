@@ -19,7 +19,7 @@ stonecutter {
 	create(rootProject) {
 		// versions() 用于版本名 = MC版本字符串的情况
 		// version(name, mcVersion) 用于版本名与实际MC版本不同的情况
-		versions("1.20.1", "1.21.11")
+		versions("1.20.1", "1.21.1", "1.21.11")
 		version("26.1", "26.1.2")
 		// vcsVersion 指定 VCS 中当前实际开发的版本（即 src/ 目录对应的版本）
 		vcsVersion = "1.21.11"

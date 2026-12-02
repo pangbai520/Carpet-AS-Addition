@@ -5,7 +5,7 @@ mod.group = "carpet.as.addition"
 mod.version = "1.0.0"
 
 deps.fabric_loader = "0.19.2"
-loomx.loom_version = "1.16-SNAPSHOT"
+loomx.loom_version = "1.16.3"
 
 # ────────────────────────────────────
 # 1.20.1 专属属性
@@ -17,6 +17,17 @@ mod.mixin_java = "JAVA_17"
 
 deps.fabric_api = "0.92.9+1.20.1"
 deps.carpet = "1.4.112"
+
+# ────────────────────────────────────
+# 1.21.1 专属属性
+# ────────────────────────────────────
+["1.21.1"]
+mod.mc_compat = "1.21.1"
+mod.java_min = ">=21"
+mod.mixin_java = "JAVA_21"
+
+deps.fabric_api = "0.116.18+1.21.1"
+deps.carpet = "1.4.147"
 
 # ────────────────────────────────────
 # 1.21.11 专属属性（当前开发版本）
